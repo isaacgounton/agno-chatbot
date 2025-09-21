@@ -9,8 +9,8 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
-from customer_service_agent import customer_service_agent
-from team_customer_service import get_sequential_responses, sequential_team
+from agents.customer_service_agent import customer_service_agent
+from teams.team_customer_service import get_sequential_responses, sequential_team
 import asyncio
 
 app = FastAPI(title="Agno Chatbot API", version="1.0.0")

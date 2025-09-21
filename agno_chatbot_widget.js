@@ -544,9 +544,24 @@
 
             const data = await response.json();
 
+            // Handle team responses (array) or single response
+            let responseText;
+            if (data.responses && Array.isArray(data.responses)) {
+                // Team response - combine all responses
+                responseText = data.responses.map(r => r.content).join('\n\n');
+            } else if (data.response) {
+                // Single response
+                responseText = data.response;
+            } else if (data.message) {
+                // Fallback
+                responseText = data.message;
+            } else {
+                responseText = "I apologize, but I'm having trouble responding right now.";
+            }
+
             const botMessageDiv = document.createElement('div');
             botMessageDiv.className = 'chat-message bot';
-            botMessageDiv.textContent = data.response || data.message || "I apologize, but I'm having trouble responding right now.";
+            botMessageDiv.textContent = responseText;
             messagesContainer.appendChild(botMessageDiv);
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
 

@@ -355,6 +355,33 @@ if os.path.exists(GOOGLE_CALENDAR_CREDENTIALS):
     except Exception as e:
         print(f"⚠️ Google Calendar tools initialization failed: {e}")
         calendar_tools = None
+elif GC_CLIENT_ID and GC_CLIENT_SECRET:
+    try:
+        # Create credentials file from environment variables
+        desktop_creds = {
+            "installed": {
+                "client_id": GC_CLIENT_ID,
+                "client_secret": GC_CLIENT_SECRET,
+                "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+                "token_uri": "https://oauth2.googleapis.com/token",
+                "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+                "redirect_uris": ["http://localhost:8080"]
+            }
+        }
+
+        with open("temp_credentials.json", "w") as f:
+            json.dump(desktop_creds, f)
+
+        calendar_tools = GoogleCalendarTools(
+            credentials_path="temp_credentials.json",
+            token_path="token.json",
+            oauth_port=8080,
+            allow_update=True,
+        )
+        print("✅ Google Calendar tools initialized successfully from environment variables")
+    except Exception as e:
+        print(f"⚠️ Google Calendar tools initialization failed: {e}")
+        calendar_tools = None
 
 # Initialize customer service tools
 email_sender = EmailSender("smtp.gmail.com", 587, GMAIL_EMAIL, GMAIL_PASSWORD) if GMAIL_EMAIL and GMAIL_PASSWORD else None

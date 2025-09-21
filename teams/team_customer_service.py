@@ -16,7 +16,7 @@ from agno.models.openai import OpenAIChat
 from agno.team.team import Team
 
 # Import existing tools and knowledge base
-from customer_service_agent import CustomerServiceTools, CustomerInfo, MeetingRequest
+from agents.customer_service_agent import CustomerServiceTools, CustomerInfo, MeetingRequest
 from knowledge.knowledge_base import DocumentKnowledgeBase
 
 # Initialize knowledge base
