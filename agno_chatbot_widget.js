@@ -1,47 +1,13 @@
-// Agno Chatbot Widget Script
+// Agno Chat Widget Script
 (function () {
-    console.log('Agno Chatbot Widget script loaded');
-    // Create and inject styles (same as n8n widget)
+    // Create and inject styles
     const styles = `
         .agno-chat-widget {
             --chat--color-primary: var(--agno-chat-primary-color, #854fff);
             --chat--color-secondary: var(--agno-chat-secondary-color, #6b3fd4);
-            --chat--color-background: var(--agno-chat-b    const chatContainer = document.createElement('div');    const toggleButton = document.createElement('button');
-    toggleButton.className = \`chat-toggle\${config.style.position === 'left' ? ' position-left' : ''}\`;
-    // Ensure positioning
-    toggleButton.style.position = 'fixed';
-    toggleButton.style.bottom = '20px';
-    toggleButton.style.right = config.style.position === 'left' ? 'auto' : '20px';
-    toggleButton.style.left = config.style.position === 'left' ? '20px' : 'auto';
-    toggleButton.style.width = '60px';
-    toggleButton.style.height = '60px';
-    toggleButton.style.borderRadius = '30px';
-    toggleButton.style.background = \`linear-gradient(135deg, \${config.style.primaryColor || '#854fff'} 0%, \${config.style.secondaryColor || '#6b3fd4'} 100%)\`;
-    toggleButton.style.color = 'white';
-    toggleButton.style.border = 'none';
-    toggleButton.style.cursor = 'pointer';
-    toggleButton.style.boxShadow = '0 4px 12px rgba(133, 79, 255, 0.3)';
-    toggleButton.style.zIndex = '999';
-    toggleButton.innerHTML = \`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.476 0-2.886-.313-4.156-.878l-3.156.586.586-3.156A7.962 7.962 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/>
-        </svg>\`;hatContainer.className = \`chat-container\${config.style.position === 'left' ? ' position-left' : ''}\`;
-    // Ensure positioning
-    chatContainer.style.position = 'fixed';
-    chatContainer.style.bottom = '20px';
-    chatContainer.style.right = config.style.position === 'left' ? 'auto' : '20px';
-    chatContainer.style.left = config.style.position === 'left' ? '20px' : 'auto';
-    chatContainer.style.zIndex = '1000';
-    chatContainer.style.display = 'none';
-    chatContainer.style.width = '380px';
-    chatContainer.style.height = '600px';
-    chatContainer.style.background = config.style.backgroundColor || '#ffffff';
-    chatContainer.style.borderRadius = '12px';
-    chatContainer.style.boxShadow = '0 8px 32px rgba(133, 79, 255, 0.15)';
-    chatContainer.style.border = '1px solid rgba(133, 79, 255, 0.2)';
-    chatContainer.style.overflow = 'hidden';kground-color, #ffffff);
+            --chat--color-background: var(--agno-chat-background-color, #ffffff);
             --chat--color-font: var(--agno-chat-font-color, #333333);
-            font-family: 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         }
 
         .agno-chat-widget .chat-container {
@@ -50,14 +16,15 @@
             right: 20px;
             z-index: 1000;
             display: none;
-            width: 380px;
-            height: 600px;
+            width: 400px;
+            height: 650px;
             background: var(--chat--color-background);
-            border-radius: 12px;
-            box-shadow: 0 8px 32px rgba(133, 79, 255, 0.15);
-            border: 1px solid rgba(133, 79, 255, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(133, 79, 255, 0.15), 0 0 0 1px rgba(133, 79, 255, 0.1);
             overflow: hidden;
             font-family: inherit;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
         }
 
         .agno-chat-widget .chat-container.position-left {
@@ -71,12 +38,15 @@
         }
 
         .agno-chat-widget .brand-header {
-            padding: 16px;
+            padding: 20px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             border-bottom: 1px solid rgba(133, 79, 255, 0.1);
             position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
         }
 
         .agno-chat-widget .close-button {
@@ -113,11 +83,14 @@
         }
 
         .agno-chat-widget .new-conversation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
             padding: 20px;
             text-align: center;
             width: 100%;
             max-width: 300px;
-            margin: 0 auto;
         }
 
         .agno-chat-widget .welcome-text {
@@ -183,102 +156,61 @@
         }
 
         .agno-chat-widget .chat-message {
-            padding: 12px 16px;
-            margin: 8px 0;
-            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 10px 0;
+            border-radius: 18px;
             max-width: 80%;
             word-wrap: break-word;
             font-size: 14px;
-            line-height: 1.5;
-            display: flex;
-            flex-direction: column;
-            animation: fadeIn 0.3s ease-in;
-        }
-
-        .agno-chat-widget .chat-message .message-content {
-            margin-bottom: 4px;
-        }
-
-        .agno-chat-widget .chat-message .message-time {
-            font-size: 10px;
-            opacity: 0.6;
-            align-self: flex-end;
-        }
-
-        .agno-chat-widget .chat-message.user .message-time {
-            align-self: flex-start;
+            line-height: 1.6;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
         }
 
         .agno-chat-widget .chat-message.user {
             background: linear-gradient(135deg, var(--chat--color-primary) 0%, var(--chat--color-secondary) 100%);
             color: white;
             align-self: flex-end;
-            box-shadow: 0 4px 12px rgba(133, 79, 255, 0.2);
+            box-shadow: 0 6px 20px rgba(133, 79, 255, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
             border: none;
+            transform-origin: bottom right;
+            animation: messageSlideIn 0.3s ease-out;
         }
 
         .agno-chat-widget .chat-message.bot {
-            background: var(--chat--color-background);
-            border: 1px solid rgba(133, 79, 255, 0.2);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.9) 100%);
+            border: 1px solid rgba(133, 79, 255, 0.15);
             color: var(--chat--color-font);
             align-self: flex-start;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-
-        .agno-chat-widget .chat-message.error {
-            background: #fee;
-            border: 1px solid #fcc;
-            color: #c33;
-        }
-
-        .agno-chat-widget .typing {
-            background: var(--chat--color-background);
-            border: 1px solid rgba(133, 79, 255, 0.2);
-            color: var(--chat--color-font);
-            align-self: flex-start;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-
-        .agno-chat-widget .typing-indicator {
-            display: flex;
-            gap: 4px;
-            padding: 8px 0;
-        }
-
-        .agno-chat-widget .typing-indicator span {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--chat--color-primary);
-            animation: typing 1.4s infinite ease-in-out;
-        }
-
-        .agno-chat-widget .typing-indicator span:nth-child(1) {
-            animation-delay: -0.32s;
-        }
-
-        .agno-chat-widget .typing-indicator span:nth-child(2) {
-            animation-delay: -0.16s;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(133, 79, 255, 0.05);
+            transform-origin: bottom left;
+            animation: messageSlideIn 0.3s ease-out;
         }
 
         .agno-chat-widget .chat-input {
-            padding: 16px;
-            background: var(--chat--color-background);
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.95) 100%);
             border-top: 1px solid rgba(133, 79, 255, 0.1);
             display: flex;
-            gap: 8px;
+            gap: 12px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
         }
 
         .agno-chat-widget .chat-input textarea {
             flex: 1;
-            padding: 12px;
-            border: 1px solid rgba(133, 79, 255, 0.2);
-            border-radius: 8px;
-            background: var(--chat--color-background);
+            padding: 14px 18px;
+            border: 1px solid rgba(133, 79, 255, 0.15);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.8);
             color: var(--chat--color-font);
             resize: none;
             font-family: inherit;
             font-size: 14px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
         }
 
         .agno-chat-widget .chat-input textarea::placeholder {
@@ -290,35 +222,40 @@
             background: linear-gradient(135deg, var(--chat--color-primary) 0%, var(--chat--color-secondary) 100%);
             color: white;
             border: none;
-            border-radius: 8px;
-            padding: 0 20px;
+            border-radius: 12px;
+            padding: 14px 24px;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: all 0.3s ease;
             font-family: inherit;
             font-weight: 500;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(133, 79, 255, 0.3);
         }
 
         .agno-chat-widget .chat-input button:hover {
-            transform: scale(1.05);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(133, 79, 255, 0.4);
         }
 
         .agno-chat-widget .chat-toggle {
             position: fixed;
             bottom: 20px;
             right: 20px;
-            width: 60px;
-            height: 60px;
-            border-radius: 30px;
+            width: 64px;
+            height: 64px;
+            border-radius: 32px;
             background: linear-gradient(135deg, var(--chat--color-primary) 0%, var(--chat--color-secondary) 100%);
             color: white;
             border: none;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(133, 79, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(133, 79, 255, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
             z-index: 999;
-            transition: transform 0.3s;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             display: flex;
             align-items: center;
             justify-content: center;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
         }
 
         .agno-chat-widget .chat-toggle.position-left {
@@ -327,7 +264,8 @@
         }
 
         .agno-chat-widget .chat-toggle:hover {
-            transform: scale(1.05);
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 12px 35px rgba(133, 79, 255, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.2);
         }
 
         .agno-chat-widget .chat-toggle svg {
@@ -356,36 +294,65 @@
             opacity: 1;
         }
 
-        .agno-chat-widget .loading {
-            display: inline-block;
-            width: 16px;
-            height: 16px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top-color: white;
-            animation: spin 1s ease-in-out infinite;
+        .agno-chat-widget .typing-indicator {
+            display: none;
+            align-items: center;
+            padding: 8px 16px;
+            margin: 8px 0;
+            border-radius: 12px;
+            background: var(--chat--color-background);
+            border: 1px solid rgba(133, 79, 255, 0.2);
+            color: var(--chat--color-font);
+            align-self: flex-start;
+            font-size: 12px;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .agno-chat-widget .typing-indicator.active {
+            display: flex;
+        }
+
+        .agno-chat-widget .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .agno-chat-widget .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--chat--color-primary);
+            animation: typing 1.4s infinite;
+        }
+
+        .agno-chat-widget .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .agno-chat-widget .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
         }
 
         @keyframes typing {
-            0%, 80%, 100% {
-                transform: scale(0);
-                opacity: 0.5;
+            0%, 60%, 100% {
+                transform: translateY(0);
             }
-            40% {
-                transform: scale(1);
-                opacity: 1;
+            30% {
+                transform: translateY(-10px);
             }
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        @keyframes messageSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
     `;
+
     // Load Geist font
     const fontLink = document.createElement('link');
     fontLink.rel = 'stylesheet';
@@ -396,26 +363,25 @@
     const styleSheet = document.createElement('style');
     styleSheet.textContent = styles;
     document.head.appendChild(styleSheet);
-    console.log('Styles injected');
 
     // Default configuration
     const defaultConfig = {
         api: {
-            url: 'http://localhost:8000/chat'  // Your Agno API endpoint
+            url: ''
         },
         branding: {
             logo: '',
-            name: '',
-            welcomeText: '',
-            responseTimeText: '',
+            name: 'Customer Service',
+            welcomeText: 'Hi 👋, how can we help?',
+            responseTimeText: 'We typically respond right away',
             poweredBy: {
                 text: 'Powered by Agno',
-                link: 'https://github.com/agno-agi/agno'
+                link: 'https://docs.agno.com'
             }
         },
         style: {
-            primaryColor: '',
-            secondaryColor: '',
+            primaryColor: '#854fff',
+            secondaryColor: '#6b3fd4',
             position: 'right',
             backgroundColor: '#ffffff',
             fontColor: '#333333'
@@ -430,8 +396,12 @@
             style: { ...defaultConfig.style, ...window.AgnoChatWidgetConfig.style }
         } : defaultConfig;
 
-    let currentSessionId = null;
-    let isSending = false;
+    // Prevent multiple initializations
+    if (window.AgnoChatWidgetInitialized) return;
+    window.AgnoChatWidgetInitialized = true;
+
+    let currentSessionId = '';
+    let isProcessing = false;
 
     // Create widget container
     const widgetContainer = document.createElement('div');
@@ -445,23 +415,9 @@
 
     const chatContainer = document.createElement('div');
     chatContainer.className = `chat-container${config.style.position === 'left' ? ' position-left' : ''}`;
-    // Ensure positioning
-    chatContainer.style.position = 'fixed';
-    chatContainer.style.bottom = '20px';
-    chatContainer.style.right = config.style.position === 'left' ? 'auto' : '20px';
-    chatContainer.style.left = config.style.position === 'left' ? '20px' : 'auto';
-    chatContainer.style.zIndex = '1000';
-    chatContainer.style.display = 'none';
-    chatContainer.style.width = '380px';
-    chatContainer.style.height = '600px';
-    chatContainer.style.background = config.style.backgroundColor || '#ffffff';
-    chatContainer.style.borderRadius = '12px';
-    chatContainer.style.boxShadow = '0 8px 32px rgba(133, 79, 255, 0.15)';
-    chatContainer.style.border = '1px solid rgba(133, 79, 255, 0.2)';
-    chatContainer.style.overflow = 'hidden';
 
     const newConversationHTML = `
-        <div class="brand-header" >
+        <div class="brand-header">
             <img src="${config.branding.logo}" alt="${config.branding.name}">
             <span>${config.branding.name}</span>
             <button class="close-button">×</button>
@@ -472,20 +428,28 @@
                 <svg class="message-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <path fill="currentColor" d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/>
                 </svg>
-                Send us a message
+                Start Conversation
             </button>
             <p class="response-text">${config.branding.responseTimeText}</p>
         </div>
     `;
 
     const chatInterfaceHTML = `
-        <div class="chat-interface" >
+        <div class="chat-interface">
             <div class="brand-header">
                 <img src="${config.branding.logo}" alt="${config.branding.name}">
                 <span>${config.branding.name}</span>
                 <button class="close-button">×</button>
             </div>
             <div class="chat-messages"></div>
+            <div class="typing-indicator">
+                <span>Agent is typing</span>
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
             <div class="chat-input">
                 <textarea placeholder="Type your message here..." rows="1"></textarea>
                 <button type="submit">Send</button>
@@ -494,16 +458,16 @@
                 <a href="${config.branding.poweredBy.link}" target="_blank">${config.branding.poweredBy.text}</a>
             </div>
         </div>
-        `;
+    `;
 
     chatContainer.innerHTML = newConversationHTML + chatInterfaceHTML;
 
     const toggleButton = document.createElement('button');
-    toggleButton.className = `chat - toggle${config.style.position === 'left' ? ' position-left' : ''} `;
+    toggleButton.className = `chat-toggle${config.style.position === 'left' ? ' position-left' : ''}`;
     toggleButton.innerHTML = `
-        <svg xmlns = "http://www.w3.org/2000/svg" viewBox = "0 0 24 24" >
-            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.476 0-2.886-.313-4.156-.878l-3.156.586.586-3.156A7.962 7.962 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z" />
-        </svg > `;
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.476 0-2.886-.313-4.156-.878l-3.156.586.586-3.156A7.962 7.962 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/>
+        </svg>`;
 
     widgetContainer.appendChild(chatContainer);
     widgetContainer.appendChild(toggleButton);
@@ -514,106 +478,89 @@
     const messagesContainer = chatContainer.querySelector('.chat-messages');
     const textarea = chatContainer.querySelector('textarea');
     const sendButton = chatContainer.querySelector('button[type="submit"]');
+    const typingIndicator = chatContainer.querySelector('.typing-indicator');
+
+    function generateUUID() {
+        return crypto.randomUUID();
+    }
+
+    function showTypingIndicator() {
+        typingIndicator.classList.add('active');
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function hideTypingIndicator() {
+        typingIndicator.classList.remove('active');
+    }
 
     async function startNewConversation() {
-        // Start new session
-        currentSessionId = null;
+        currentSessionId = generateUUID();
+
         chatContainer.querySelector('.brand-header').style.display = 'none';
         chatContainer.querySelector('.new-conversation').style.display = 'none';
         chatInterface.classList.add('active');
+
+        const welcomeMessage = {
+            message: "Hello! I'm your customer service assistant. How can I help you today?",
+            sessionId: currentSessionId
+        };
+
+        const botMessageDiv = document.createElement('div');
+        botMessageDiv.className = 'chat-message bot';
+        botMessageDiv.textContent = welcomeMessage.message;
+        messagesContainer.appendChild(botMessageDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
     }
 
     async function sendMessage(message) {
-        if (isSending) return;
-        isSending = true;
-        console.log('sendMessage called with:', message);
+        if (isProcessing) return;
+        isProcessing = true;
 
-        // Disable input and button
-        textarea.disabled = true;
-        sendButton.disabled = true;
-        sendButton.textContent = 'Sending...';
-
-        // Add user message to UI
         const userMessageDiv = document.createElement('div');
         userMessageDiv.className = 'chat-message user';
-        userMessageDiv.innerHTML = `<div class="message-content" > ${message}</div> <div class="message-time">${new Date().toLocaleTimeString()}</div>`;
+        userMessageDiv.textContent = message;
         messagesContainer.appendChild(userMessageDiv);
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
-        // Show loading indicator
-        const loadingDiv = document.createElement('div');
-        loadingDiv.className = 'chat-message bot';
-        loadingDiv.innerHTML = '<div class="loading"></div> Thinking...';
-        messagesContainer.appendChild(loadingDiv);
-        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        showTypingIndicator();
 
         try {
-            const body = {
-                message: message,
-                session_id: currentSessionId
-            };
-            console.log('Sending request:', body);
-
-            // Show typing indicator
-            const typingDiv = document.createElement('div');
-            typingDiv.className = 'chat-message bot typing';
-            typingDiv.innerHTML = `
-        <div class="typing-indicator" >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-        <div class="message-time">${new Date().toLocaleTimeString()}</div>
-    `;
-            messagesContainer.appendChild(typingDiv);
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
             const response = await fetch(config.api.url, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify(body)
+                body: JSON.stringify({
+                    message: message,
+                    sessionId: currentSessionId
+                })
             });
 
-            // Remove typing indicator
-            messagesContainer.removeChild(typingDiv);
+            hideTypingIndicator();
 
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status} `);
+                throw new Error(`HTTP error! status: ${response.status}`);
             }
 
             const data = await response.json();
 
-            // Update session ID
-            currentSessionId = data.session_id;
-
-            // Add bot response
             const botMessageDiv = document.createElement('div');
             botMessageDiv.className = 'chat-message bot';
-            botMessageDiv.innerHTML = `<div class="message-content" > ${data.response}</div> <div class="message-time">${new Date().toLocaleTimeString()}</div>`;
+            botMessageDiv.textContent = data.response || data.message || "I apologize, but I'm having trouble responding right now.";
             messagesContainer.appendChild(botMessageDiv);
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
         } catch (error) {
+            hideTypingIndicator();
             console.error('Error:', error);
-            // Remove typing indicator if present
-            const typingIndicator = messagesContainer.querySelector('.typing');
-            if (typingIndicator) {
-                messagesContainer.removeChild(typingIndicator);
-            }
 
-            // Add error message
-            const errorDiv = document.createElement('div');
-            errorDiv.className = 'chat-message bot error';
-            errorDiv.innerHTML = `<div class="message-content" > Sorry, I encountered an error.Please try again.</div> <div class="message-time">${new Date().toLocaleTimeString()}</div>`;
-            messagesContainer.appendChild(errorDiv);
+            const errorMessageDiv = document.createElement('div');
+            errorMessageDiv.className = 'chat-message bot';
+            errorMessageDiv.textContent = "I'm sorry, but I'm having trouble connecting to the service right now. Please try again later.";
+            messagesContainer.appendChild(errorMessageDiv);
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
         } finally {
-            isSending = false;
-            textarea.disabled = false;
-            sendButton.disabled = false;
-            sendButton.textContent = 'Send';
+            isProcessing = false;
         }
     }
 
@@ -621,7 +568,7 @@
 
     sendButton.addEventListener('click', () => {
         const message = textarea.value.trim();
-        if (message) {
+        if (message && !isProcessing) {
             sendMessage(message);
             textarea.value = '';
         }
@@ -631,7 +578,7 @@
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
             const message = textarea.value.trim();
-            if (message) {
+            if (message && !isProcessing) {
                 sendMessage(message);
                 textarea.value = '';
             }
@@ -640,7 +587,6 @@
 
     toggleButton.addEventListener('click', () => {
         chatContainer.classList.toggle('open');
-        chatContainer.style.display = chatContainer.classList.contains('open') ? 'flex' : 'none';
     });
 
     // Add close button handlers
@@ -648,7 +594,12 @@
     closeButtons.forEach(button => {
         button.addEventListener('click', () => {
             chatContainer.classList.remove('open');
-            chatContainer.style.display = 'none';
         });
+    });
+
+    // Auto-resize textarea
+    textarea.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = Math.min(this.scrollHeight, 120) + 'px';
     });
 })();

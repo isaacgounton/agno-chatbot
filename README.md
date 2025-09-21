@@ -1,47 +1,74 @@
-# Agno Chatbot Widget
+# Agno Customer Service Chat Widget
 
-A self-hosted chatbot widget powered by Agno AI agents that you can embed on any website.
+A professional customer service chat widget built with the Agno framework, featuring AI-powered responses, customer information collection, and meeting scheduling capabilities.
 
 ## Features
 
-- 🤖 Powered by Agno AI agents with MCP support
-- 🎨 Customizable branding and styling
-- 💬 Real-time chat interface
-- 🔒 Session-based conversations
-- 📱 Responsive design
-- 🚀 Easy to embed on any website
+✅ **AI-Powered Customer Service**
+- Built with Agno framework and GPT-4
+- Professional, well-formatted responses
+- Context-aware conversations
+
+✅ **Customer Information Collection**
+- Name, email, phone collection
+- Company and notes storage
+- Professional data management
+
+✅ **Meeting Scheduling**
+- Availability checking
+- Meeting booking system
+- Email confirmations (configurable)
+
+✅ **Beautiful Widget Interface**
+- Modern, responsive design
+- Customizable branding and colors
+- Mobile-friendly interface
+
+✅ **Easy Integration**
+- Simple script tag implementation
+- Configurable via JavaScript
+- No complex setup required
 
 ## Quick Start
 
-### 1. Install Dependencies
+### 1. Installation
 
 ```bash
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Set Environment Variables
+### 2. Environment Setup
 
-```bash
-export OPENAI_API_KEY="your-openai-api-key"
+Create a `.env` file with your OpenAI API key:
+
+```env
+OPENAI_API_KEY=your-openai-api-key-here
 ```
 
-### 3. Run the Backend API
+### 3. Start the API Server
 
-```python
+```bash
+source venv/bin/activate
+source .env
 python agno_chatbot_api.py
 ```
 
-The API will be available at `http://localhost:8000`
+The API will be available at `http://0.0.0.0:8000`
 
-### 4. Embed on Your Website
+### 4. Add Widget to Your Website
 
-Add this script to your HTML page:
+Add this code to your HTML:
 
 ```html
 <script>
     window.AgnoChatWidgetConfig = {
         api: {
-            url: 'http://localhost:8000/chat'  // Your API endpoint
+            url: 'http://0.0.0.0:8000/chat'  // Your API URL
         },
         branding: {
             logo: 'https://yourwebsite.com/logo.png',
@@ -52,97 +79,154 @@ Add this script to your HTML page:
         style: {
             primaryColor: '#854fff',
             secondaryColor: '#6b3fd4',
-            position: 'right', // 'left' or 'right'
+            position: 'right',
             backgroundColor: '#ffffff',
             fontColor: '#333333'
         }
     };
 </script>
-<script src="path/to/agno_chatbot_widget.js"></script>
+<script src="agno_chatbot_widget.js"></script>
 ```
 
 ## Configuration Options
 
 ### API Configuration
-
-- `url`: Your Agno API endpoint URL
+- `url`: Your chat API endpoint
+- `timeout`: Request timeout (optional)
 
 ### Branding Configuration
-
-- `logo`: URL to your company logo
-- `name`: Your company/brand name
-- `welcomeText`: Welcome message shown to users
-- `responseTimeText`: Response time information
-- `poweredBy.text`: Footer text
-- `poweredBy.link`: Footer link URL
+- `logo`: Company logo URL
+- `name`: Company name
+- `welcomeText`: Welcome message
+- `responseTimeText`: Response time notice
 
 ### Style Configuration
+- `primaryColor`: Main theme color
+- `secondaryColor`: Secondary theme color
+- `position`: 'left' or 'right'
+- `backgroundColor`: Chat background color
+- `fontColor`: Text color
 
-- `primaryColor`: Main brand color (hex)
-- `secondaryColor`: Secondary brand color (hex)
-- `position`: Widget position ('left' or 'right')
-- `backgroundColor`: Chat background color (hex)
-- `fontColor`: Text color (hex)
+## Agent Capabilities
 
-## Deployment
+### Customer Service Functions
+- **Greetings**: Professional welcome messages
+- **Information Collection**: Gather customer details
+- **Meeting Scheduling**: Book appointments
+- **Company Information**: Answer business questions
+- **General Inquiry**: Handle various customer requests
 
-### Backend Deployment
+### Tool Integration
+- **Customer Info Collection**: Save and manage customer data
+- **Meeting Scheduling**: Check availability and book meetings
+- **Company Information**: Provide business details
+- **Web Search**: Answer general knowledge questions
 
-For production deployment, consider using:
+### Response Formatting
+- **Professional Layout**: Clean, structured responses
+- **Visual Elements**: Emojis and formatting for engagement
+- **Clear Information**: Well-organized details and next steps
+- **Branding Consistency**: Matches your company's voice
 
-- **Docker**: Containerize the FastAPI app
-- **Railway/Vercel**: Serverless deployment
-- **AWS/GCP/Azure**: Cloud deployment
-- **nginx/Apache**: Reverse proxy setup
+## API Endpoints
 
-### Frontend Deployment
+### Chat Endpoint
+```
+POST /chat
+Content-Type: application/json
 
-The widget script can be:
+{
+  "message": "Hello, I'd like to schedule a meeting",
+  "sessionId": "unique-session-id"
+}
+```
 
-- Hosted on your own CDN
-- Served from your web server
-- Included directly in your HTML
+### Health Check
+```
+GET /health
+```
 
-## Security Considerations
+### Session Management
+```
+GET /sessions/{session_id}
+DELETE /sessions/{session_id}
+GET /sessions
+```
 
-- Set appropriate CORS origins in production
-- Use HTTPS for all communications
-- Consider authentication for the API
-- Rate limiting for production use
+## File Structure
+
+```
+agno-chat-widget/
+├── agno_chatbot_api.py          # FastAPI server
+├── agno_chatbot_widget.js       # Chat widget frontend
+├── customer_service_agent.py    # Agno agent implementation
+├── requirements.txt             # Python dependencies
+├── .env                         # Environment variables
+├── test_api.py                  # API testing script
+├── widget-test.html             # Widget testing page
+└── README.md                    # This file
+```
+
+## Testing
+
+### API Testing
+```bash
+source venv/bin/activate
+source .env
+python test_api.py
+```
+
+### Widget Testing
+Open `widget-test.html` in your browser to test the widget interface.
 
 ## Customization
 
-### Customizing the Agent
+### Agent Behavior
+Edit `customer_service_agent.py` to customize:
+- Response prompts and instructions
+- Available tools and capabilities
+- Company information and services
+- Meeting scheduling logic
 
-Edit `agno_chatbot_api.py` to customize the Agno agent:
+### Widget Styling
+Edit `agno_chatbot_widget.js` to customize:
+- CSS styles and animations
+- Widget behavior and interactions
+- Response handling and error management
+- Mobile responsiveness
 
+### Email Integration
+Configure email notifications in `customer_service_agent.py`:
 ```python
-def create_agent():
-    return Agent(
-        model=OpenAIChat(id="gpt-4o"),  # Change model
-        db=InMemoryDb(),
-        add_history_to_context=True,
-        num_history_runs=5,
-        stream=False,
-        markdown=True,
-        telemetry=False,
-        # Add custom instructions
-        instructions="You are a helpful customer support assistant...",
-        # Add tools
-        tools=[YourCustomTools()],
-    )
+email_sender = EmailSender("smtp.gmail.com", 587, "your-email@gmail.com", "your-password")
 ```
 
-### Styling
+## Troubleshooting
 
-The widget uses CSS custom properties for easy theming. You can override styles by adding custom CSS after the widget script.
+### Common Issues
 
-## Examples
+**Agent Not Responding**
+- Check OpenAI API key in `.env`
+- Verify API key is valid and has credits
+- Check network connectivity
 
-See the `examples/` directory for different configurations and use cases.</content>
-<parameter name="filePath">/media/etugrand/DATA/DEV.ai/Agents/agno/cookbook/chatbot/README.md
+**Widget Not Loading**
+- Verify widget script path is correct
+- Check browser console for errors
+- Ensure API server is running
 
-cd /media/etugrand/DATA/DEV.ai/Agents/agno/cookbook/chatbot
-pip install -r requirements.txt
+**Email Not Working**
+- Verify SMTP configuration
+- Check email server credentials
+- Ensure email server allows sending
 
-python agno_chatbot_api.py
+## 📚 Documentation
+
+For more detailed information:
+
+- [Agno Documentation](https://docs.agno.com)
+- [FastAPI Documentation](https://fastapi.tiangolo.com)
+
+## 🤝 Support
+
+Need help? Join our [Discord community](https://agno.link/discord)

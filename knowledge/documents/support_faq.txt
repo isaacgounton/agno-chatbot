@@ -1,0 +1,219 @@
+Customer Support FAQ
+======================
+
+This document provides answers to frequently asked questions about ChoudouAI's services, products, and support.
+
+Table of Contents
+=================
+1. Getting Started
+2. Technical Support
+3. Billing and Payments
+4. Account Management
+5. Integration and Setup
+6. Troubleshooting
+7. Privacy and Security
+8. Service Updates
+
+1. GETTING STARTED
+==================
+
+Q: How do I sign up for ChoudouAI services?
+A: Visit our website at https://choudouai.com and click "Get Started" or contact our sales team at sales@choudouai.com for a personalized consultation.
+
+Q: What information do I need to provide to get started?
+A: You'll need to provide basic business information, current customer service setup, integration requirements, and preferred service package.
+
+Q: How long does the setup process take?
+A: Setup time varies by package:
+   - Starter: 2-4 weeks
+   - Professional: 4-6 weeks
+   - Enterprise: 8-12 weeks
+
+Q: Do I need technical expertise to use ChoudouAI?
+A: No, our solutions are designed to be user-friendly. We provide comprehensive training and ongoing support.
+
+Q: Can I try before I buy?
+A: Yes, we offer a 14-day free trial with full feature access (limited to 100 conversations).
+
+2. TECHNICAL SUPPORT
+==================
+
+Q: What kind of support do you offer?
+A: Support varies by package:
+   - Starter: Email support during business hours
+   - Professional: 24/7 priority support
+   - Enterprise: 24/7 priority support with dedicated account manager
+
+Q: How do I contact technical support?
+A:
+- Email: support@choudouai.com
+- Phone: +1-555-0123 (Professional/Enterprise only)
+- Portal: Available in your account dashboard
+- Chat: Available through our website (business hours)
+
+Q: What are your support hours?
+A:
+- Email support: Monday-Friday, 9 AM - 6 PM EST
+- Phone/Chat: Professional/Enterprise packages get 24/7 support
+- Emergency support: Available for Enterprise clients
+
+Q: How quickly can I expect a response?
+A:
+- Starter package: Within 24 business hours
+- Professional package: Within 4 hours (24/7)
+- Enterprise package: Within 1 hour (24/7 priority)
+
+Q: Do you offer training?
+A: Yes, all packages include training. Hours vary by package:
+   - Starter: 5 hours
+   - Professional: 15 hours
+   - Enterprise: Custom training program
+
+3. BILLING AND PAYMENTS
+======================
+
+Q: What payment methods do you accept?
+A: We accept credit cards (Visa, MasterCard, American Express) and wire transfers.
+
+Q: Can I pay annually?
+A: Yes, annual billing receives a 15% discount.
+
+Q: Are there any hidden fees?
+A: No, we believe in transparent pricing. Additional costs only apply for:
+   - Usage beyond package limits
+   - Custom development hours
+   - Third-party service fees
+   - Emergency support services
+
+Q: How does billing work?
+A: We bill monthly in advance. Enterprise clients may negotiate custom billing terms.
+
+Q: Can I change my plan?
+A: Yes, you can upgrade or downgrade your plan with 30 days notice.
+
+Q: What is your refund policy?
+A: We offer prorated refunds for unused services if you cancel after your minimum term.
+
+4. ACCOUNT MANAGEMENT
+====================
+
+Q: How do I access my account?
+A: Log in to our customer portal at https://portal.choudouai.com using your email and password.
+
+Q: Can I have multiple users?
+A: Yes, Professional and Enterprise packages include multiple user accounts.
+
+Q: How do I reset my password?
+A: Click "Forgot Password" on the login page or contact support for assistance.
+
+Q: Can I export my data?
+A: Yes, you can export all your data at any time through your account dashboard.
+
+Q: How do I close my account?
+A: Contact support with 30 days notice. We'll help you migrate your data if needed.
+
+5. INTEGRATION AND SETUP
+========================
+
+Q: What systems can you integrate with?
+A: We support integration with most major platforms including:
+   - CRM systems (Salesforce, HubSpot, Zoho)
+   - Help desk software (Zendesk, Freshdesk)
+   - Communication tools (Slack, Microsoft Teams)
+   - E-commerce platforms (Shopify, WooCommerce)
+   - Custom APIs
+
+Q: Do I need to install software?
+A: No, our solutions are cloud-based. Some integrations may require minimal setup.
+
+Q: Can I use my own domain?
+A: Yes, Professional and Enterprise packages include custom domain support.
+
+Q: What data do I need to provide for integration?
+A: Typically, you'll need to provide API keys, authentication credentials, and data mapping requirements.
+
+Q: How secure are the integrations?
+A: All integrations use industry-standard security protocols including encryption and secure authentication.
+
+6. TROUBLESHOOTING
+==================
+
+Q: What should I do if my chatbot isn't working?
+A: Try these steps:
+   1. Check your internet connection
+   2. Verify your account status
+   3. Review integration settings
+   4. Check error logs in your dashboard
+   5. Contact support if issues persist
+
+Q: Why is my chatbot giving incorrect responses?
+A: This could be due to:
+   - Outdated knowledge base
+   - Insufficient training data
+   - Configuration issues
+   - Integration problems
+
+Q: How do I update my chatbot's knowledge?
+A: You can update knowledge through your dashboard or contact support for assistance.
+
+Q: Can I monitor performance?
+A: Yes, all packages include analytics dashboards with real-time performance metrics.
+
+Q: What if I need features not in my package?
+A: Contact sales to discuss custom development or package upgrades.
+
+7. PRIVACY AND SECURITY
+=====================
+
+Q: How do you protect my data?
+A: We use industry-standard security measures including:
+   - End-to-end encryption
+   - Secure data storage
+   - Regular security audits
+   - Compliance with data protection regulations
+
+Q: Who owns my data?
+A: You retain full ownership of your data. We only use it to provide our services.
+
+Q: Do you share my data with third parties?
+A: No, we never share your data with third parties without your explicit consent.
+
+Q: Is my data backed up?
+A: Yes, we perform automated daily backups with disaster recovery procedures.
+
+Q: How do you ensure compliance?
+A: We comply with GDPR, CCPA, and other relevant data protection regulations.
+
+8. SERVICE UPDATES
+==================
+
+Q: How often do you update your services?
+A: We release regular updates monthly, with major feature releases quarterly.
+
+Q: Will I be notified about updates?
+A: Yes, we notify all customers via email about upcoming updates and maintenance.
+
+Q: Do updates cost extra?
+A: Regular updates and improvements are included in your subscription.
+
+Q: Can I request new features?
+A: Yes, we welcome feature requests and prioritize them based on customer feedback.
+
+Q: How do I stay informed about new features?
+A: Subscribe to our newsletter, follow our blog, or check your account dashboard regularly.
+
+---
+
+Additional Support
+==================
+
+If you can't find the answer you're looking for, please don't hesitate to contact our support team:
+
+- Email: support@choudouai.com
+- Phone: +1-555-0123
+- Website: https://choudouai.com/support
+- Knowledge Base: https://help.choudouai.com
+
+We're here to help you succeed with AI-powered customer service!
+
+*Last Updated: September 2024*
