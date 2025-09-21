@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Agno Chatbot Widget</title>
+</head>
+
+<body>
+    <h1>Test Page for Agno Chatbot Widget</h1>
+    <p>This is a simple test page to embed the chatbot widget.</p>
+
+    <script>
+        window.AgnoChatWidgetConfig = {
+            api: {
+                url: 'http://localhost:8000/chat'  // Your API URL
+            },
+            branding: {
+                logo: 'https://www.etugrand.com/logo.png',
+                name: 'Agno Chatbot',
+                welcomeText: 'Hi 👋, how can we help?',
+                responseTimeText: 'We typically respond right away'
+            },
+            style: {
+                primaryColor: '#854fff',
+                secondaryColor: '#6b3fd4',
+                position: 'right',
+                backgroundColor: '#ffffff',
+                fontColor: '#333333'
+            }
+        };
+    </script>
+    <script src="agno_chatbot_widget.js"></script>
+</body>
+
+</html>
+</content>
+<parameter name="filePath">/media/etugrand/DATA/DEV.ai/Agents/chatbot/test.html

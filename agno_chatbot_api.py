@@ -6,8 +6,20 @@ from agno.models.openai.chat import OpenAIChat
 from agno.db.in_memory import InMemoryDb
 import uuid
 import os
+from typing import Optional
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 app = FastAPI(title="Agno Chatbot API")
+
+# Check API key
+api_key = os.getenv('OPENAI_API_KEY')
+if not api_key:
+    print("ERROR: OPENAI_API_KEY environment variable not set!")
+else:
+    print(f"OPENAI_API_KEY is set (length: {len(api_key)})")
 
 # Enable CORS for web embedding
 app.add_middleware(
@@ -23,7 +35,7 @@ sessions = {}
 
 class ChatRequest(BaseModel):
     message: str
-    session_id: str = None
+    session_id: Optional[str] = None
 
 class ChatResponse(BaseModel):
     response: str
@@ -32,7 +44,7 @@ class ChatResponse(BaseModel):
 def create_agent():
     """Create a new Agno agent instance"""
     return Agent(
-        model=OpenAIChat(id="gpt-4o"),
+        model=OpenAIChat(id="gpt-5-nano"),
         db=InMemoryDb(),
         add_history_to_context=True,
         num_history_runs=5,
@@ -44,6 +56,7 @@ def create_agent():
 @app.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest):
     """Handle chat messages"""
+    print(f"Received request: message='{request.message}', session_id='{request.session_id}'")
     try:
         # Get or create session
         session_id = request.session_id or str(uuid.uuid4())

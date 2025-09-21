@@ -1,11 +1,45 @@
 // Agno Chatbot Widget Script
 (function () {
+    console.log('Agno Chatbot Widget script loaded');
     // Create and inject styles (same as n8n widget)
     const styles = `
         .agno-chat-widget {
             --chat--color-primary: var(--agno-chat-primary-color, #854fff);
             --chat--color-secondary: var(--agno-chat-secondary-color, #6b3fd4);
-            --chat--color-background: var(--agno-chat-background-color, #ffffff);
+            --chat--color-background: var(--agno-chat-b    const chatContainer = document.createElement('div');    const toggleButton = document.createElement('button');
+    toggleButton.className = \`chat-toggle\${config.style.position === 'left' ? ' position-left' : ''}\`;
+    // Ensure positioning
+    toggleButton.style.position = 'fixed';
+    toggleButton.style.bottom = '20px';
+    toggleButton.style.right = config.style.position === 'left' ? 'auto' : '20px';
+    toggleButton.style.left = config.style.position === 'left' ? '20px' : 'auto';
+    toggleButton.style.width = '60px';
+    toggleButton.style.height = '60px';
+    toggleButton.style.borderRadius = '30px';
+    toggleButton.style.background = \`linear-gradient(135deg, \${config.style.primaryColor || '#854fff'} 0%, \${config.style.secondaryColor || '#6b3fd4'} 100%)\`;
+    toggleButton.style.color = 'white';
+    toggleButton.style.border = 'none';
+    toggleButton.style.cursor = 'pointer';
+    toggleButton.style.boxShadow = '0 4px 12px rgba(133, 79, 255, 0.3)';
+    toggleButton.style.zIndex = '999';
+    toggleButton.innerHTML = \`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.476 0-2.886-.313-4.156-.878l-3.156.586.586-3.156A7.962 7.962 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/>
+        </svg>\`;hatContainer.className = \`chat-container\${config.style.position === 'left' ? ' position-left' : ''}\`;
+    // Ensure positioning
+    chatContainer.style.position = 'fixed';
+    chatContainer.style.bottom = '20px';
+    chatContainer.style.right = config.style.position === 'left' ? 'auto' : '20px';
+    chatContainer.style.left = config.style.position === 'left' ? '20px' : 'auto';
+    chatContainer.style.zIndex = '1000';
+    chatContainer.style.display = 'none';
+    chatContainer.style.width = '380px';
+    chatContainer.style.height = '600px';
+    chatContainer.style.background = config.style.backgroundColor || '#ffffff';
+    chatContainer.style.borderRadius = '12px';
+    chatContainer.style.boxShadow = '0 8px 32px rgba(133, 79, 255, 0.15)';
+    chatContainer.style.border = '1px solid rgba(133, 79, 255, 0.2)';
+    chatContainer.style.overflow = 'hidden';kground-color, #ffffff);
             --chat--color-font: var(--agno-chat-font-color, #333333);
             font-family: 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         }
@@ -156,6 +190,23 @@
             word-wrap: break-word;
             font-size: 14px;
             line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .agno-chat-widget .chat-message .message-content {
+            margin-bottom: 4px;
+        }
+
+        .agno-chat-widget .chat-message .message-time {
+            font-size: 10px;
+            opacity: 0.6;
+            align-self: flex-end;
+        }
+
+        .agno-chat-widget .chat-message.user .message-time {
+            align-self: flex-start;
         }
 
         .agno-chat-widget .chat-message.user {
@@ -172,6 +223,42 @@
             color: var(--chat--color-font);
             align-self: flex-start;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .agno-chat-widget .chat-message.error {
+            background: #fee;
+            border: 1px solid #fcc;
+            color: #c33;
+        }
+
+        .agno-chat-widget .typing {
+            background: var(--chat--color-background);
+            border: 1px solid rgba(133, 79, 255, 0.2);
+            color: var(--chat--color-font);
+            align-self: flex-start;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .agno-chat-widget .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 8px 0;
+        }
+
+        .agno-chat-widget .typing-indicator span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--chat--color-primary);
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .agno-chat-widget .typing-indicator span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .agno-chat-widget .typing-indicator span:nth-child(2) {
+            animation-delay: -0.16s;
         }
 
         .agno-chat-widget .chat-input {
@@ -279,11 +366,26 @@
             animation: spin 1s ease-in-out infinite;
         }
 
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes typing {
+            0%, 80%, 100% {
+                transform: scale(0);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
     `;
-
     // Load Geist font
     const fontLink = document.createElement('link');
     fontLink.rel = 'stylesheet';
@@ -294,6 +396,7 @@
     const styleSheet = document.createElement('style');
     styleSheet.textContent = styles;
     document.head.appendChild(styleSheet);
+    console.log('Styles injected');
 
     // Default configuration
     const defaultConfig = {
@@ -327,11 +430,8 @@
             style: { ...defaultConfig.style, ...window.AgnoChatWidgetConfig.style }
         } : defaultConfig;
 
-    // Prevent multiple initializations
-    if (window.AgnoChatWidgetInitialized) return;
-    window.AgnoChatWidgetInitialized = true;
-
     let currentSessionId = null;
+    let isSending = false;
 
     // Create widget container
     const widgetContainer = document.createElement('div');
@@ -344,31 +444,45 @@
     widgetContainer.style.setProperty('--agno-chat-font-color', config.style.fontColor);
 
     const chatContainer = document.createElement('div');
-    chatContainer.className = \`chat-container\${config.style.position === 'left' ? ' position-left' : ''}\`;
+    chatContainer.className = `chat-container${config.style.position === 'left' ? ' position-left' : ''}`;
+    // Ensure positioning
+    chatContainer.style.position = 'fixed';
+    chatContainer.style.bottom = '20px';
+    chatContainer.style.right = config.style.position === 'left' ? 'auto' : '20px';
+    chatContainer.style.left = config.style.position === 'left' ? '20px' : 'auto';
+    chatContainer.style.zIndex = '1000';
+    chatContainer.style.display = 'none';
+    chatContainer.style.width = '380px';
+    chatContainer.style.height = '600px';
+    chatContainer.style.background = config.style.backgroundColor || '#ffffff';
+    chatContainer.style.borderRadius = '12px';
+    chatContainer.style.boxShadow = '0 8px 32px rgba(133, 79, 255, 0.15)';
+    chatContainer.style.border = '1px solid rgba(133, 79, 255, 0.2)';
+    chatContainer.style.overflow = 'hidden';
 
-    const newConversationHTML = \`
-        <div class="brand-header">
-            <img src="\${config.branding.logo}" alt="\${config.branding.name}">
-            <span>\${config.branding.name}</span>
+    const newConversationHTML = `
+        <div class="brand-header" >
+            <img src="${config.branding.logo}" alt="${config.branding.name}">
+            <span>${config.branding.name}</span>
             <button class="close-button">×</button>
         </div>
         <div class="new-conversation">
-            <h2 class="welcome-text">\${config.branding.welcomeText}</h2>
+            <h2 class="welcome-text">${config.branding.welcomeText}</h2>
             <button class="new-chat-btn">
                 <svg class="message-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <path fill="currentColor" d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/>
                 </svg>
                 Send us a message
             </button>
-            <p class="response-text">\${config.branding.responseTimeText}</p>
+            <p class="response-text">${config.branding.responseTimeText}</p>
         </div>
-    \`;
+    `;
 
-    const chatInterfaceHTML = \`
-        <div class="chat-interface">
+    const chatInterfaceHTML = `
+        <div class="chat-interface" >
             <div class="brand-header">
-                <img src="\${config.branding.logo}" alt="\${config.branding.name}">
-                <span>\${config.branding.name}</span>
+                <img src="${config.branding.logo}" alt="${config.branding.name}">
+                <span>${config.branding.name}</span>
                 <button class="close-button">×</button>
             </div>
             <div class="chat-messages"></div>
@@ -377,19 +491,19 @@
                 <button type="submit">Send</button>
             </div>
             <div class="chat-footer">
-                <a href="\${config.branding.poweredBy.link}" target="_blank">\${config.branding.poweredBy.text}</a>
+                <a href="${config.branding.poweredBy.link}" target="_blank">${config.branding.poweredBy.text}</a>
             </div>
         </div>
-    \`;
+        `;
 
     chatContainer.innerHTML = newConversationHTML + chatInterfaceHTML;
 
     const toggleButton = document.createElement('button');
-    toggleButton.className = \`chat-toggle\${config.style.position === 'left' ? ' position-left' : ''}\`;
-    toggleButton.innerHTML = \`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.476 0-2.886-.313-4.156-.878l-3.156.586.586-3.156A7.962 7.962 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/>
-        </svg>\`;
+    toggleButton.className = `chat - toggle${config.style.position === 'left' ? ' position-left' : ''} `;
+    toggleButton.innerHTML = `
+        <svg xmlns = "http://www.w3.org/2000/svg" viewBox = "0 0 24 24" >
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.476 0-2.886-.313-4.156-.878l-3.156.586.586-3.156A7.962 7.962 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z" />
+        </svg > `;
 
     widgetContainer.appendChild(chatContainer);
     widgetContainer.appendChild(toggleButton);
@@ -410,10 +524,19 @@
     }
 
     async function sendMessage(message) {
+        if (isSending) return;
+        isSending = true;
+        console.log('sendMessage called with:', message);
+
+        // Disable input and button
+        textarea.disabled = true;
+        sendButton.disabled = true;
+        sendButton.textContent = 'Sending...';
+
         // Add user message to UI
         const userMessageDiv = document.createElement('div');
         userMessageDiv.className = 'chat-message user';
-        userMessageDiv.textContent = message;
+        userMessageDiv.innerHTML = `<div class="message-content" > ${message}</div> <div class="message-time">${new Date().toLocaleTimeString()}</div>`;
         messagesContainer.appendChild(userMessageDiv);
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
@@ -425,43 +548,72 @@
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
         try {
+            const body = {
+                message: message,
+                session_id: currentSessionId
+            };
+            console.log('Sending request:', body);
+
+            // Show typing indicator
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'chat-message bot typing';
+            typingDiv.innerHTML = `
+        <div class="typing-indicator" >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+        <div class="message-time">${new Date().toLocaleTimeString()}</div>
+    `;
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
             const response = await fetch(config.api.url, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({
-                    message: message,
-                    session_id: currentSessionId
-                })
+                body: JSON.stringify(body)
             });
+
+            // Remove typing indicator
+            messagesContainer.removeChild(typingDiv);
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status} `);
+            }
 
             const data = await response.json();
 
             // Update session ID
             currentSessionId = data.session_id;
 
-            // Remove loading indicator
-            messagesContainer.removeChild(loadingDiv);
-
             // Add bot response
             const botMessageDiv = document.createElement('div');
             botMessageDiv.className = 'chat-message bot';
-            botMessageDiv.textContent = data.response;
+            botMessageDiv.innerHTML = `<div class="message-content" > ${data.response}</div> <div class="message-time">${new Date().toLocaleTimeString()}</div>`;
             messagesContainer.appendChild(botMessageDiv);
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
         } catch (error) {
             console.error('Error:', error);
-            // Remove loading indicator
-            messagesContainer.removeChild(loadingDiv);
+            // Remove typing indicator if present
+            const typingIndicator = messagesContainer.querySelector('.typing');
+            if (typingIndicator) {
+                messagesContainer.removeChild(typingIndicator);
+            }
 
             // Add error message
             const errorDiv = document.createElement('div');
-            errorDiv.className = 'chat-message bot';
-            errorDiv.textContent = 'Sorry, I encountered an error. Please try again.';
+            errorDiv.className = 'chat-message bot error';
+            errorDiv.innerHTML = `<div class="message-content" > Sorry, I encountered an error.Please try again.</div> <div class="message-time">${new Date().toLocaleTimeString()}</div>`;
             messagesContainer.appendChild(errorDiv);
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        } finally {
+            isSending = false;
+            textarea.disabled = false;
+            sendButton.disabled = false;
+            sendButton.textContent = 'Send';
         }
     }
 
@@ -488,6 +640,7 @@
 
     toggleButton.addEventListener('click', () => {
         chatContainer.classList.toggle('open');
+        chatContainer.style.display = chatContainer.classList.contains('open') ? 'flex' : 'none';
     });
 
     // Add close button handlers
@@ -495,6 +648,7 @@
     closeButtons.forEach(button => {
         button.addEventListener('click', () => {
             chatContainer.classList.remove('open');
+            chatContainer.style.display = 'none';
         });
     });
 })();
