@@ -401,7 +401,7 @@ else:
 # Create the enhanced customer service agent
 customer_service_agent = Agent(
     name=AGENT_NAME,
-    model=OpenAIChat(id="gpt-5-mini"),
+    model=OpenAIChat(id="gpt-5-nano"),
     description=dedent(f"""
         You are {AGENT_NAME}, a professional AI assistant with advanced capabilities.
         You have access to real tools including Google Calendar, Email, Web Search, and a Document Knowledge Base.

@@ -39,7 +39,7 @@ except:
 conversation_agent = Agent(
     name="Conversation Starter",
     role="You start conversations and gather initial information from customers",
-    model=OpenAIChat(id="gpt-5-mini"),
+    model=OpenAIChat(id="gpt-4o-mini"),
     instructions=dedent("""
         You are the friendly conversation starter.
 
@@ -68,7 +68,7 @@ conversation_agent = Agent(
 analysis_agent = Agent(
     name="Information Analyst",
     role="You analyze customer needs and determine the best approach",
-    model=OpenAIChat(id="gpt-5-mini"),
+    model=OpenAIChat(id="gpt-4o-mini"),
     instructions=dedent("""
         You are the detail-oriented information analyst.
 
@@ -97,7 +97,7 @@ analysis_agent = Agent(
 solution_agent = Agent(
     name="Solution Provider",
     role="You provide solutions and take concrete actions",
-    model=OpenAIChat(id="gpt-5-mini"),
+    model=OpenAIChat(id="gpt-4o-mini"),
     instructions=dedent("""
         You are the proactive solution provider who takes action.
 
